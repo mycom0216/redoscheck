@@ -1,0 +1,12 @@
+[project]
+name = "redoscheck"
+version = "0.1.0"
+description = "RedosCheck - 위험 정규식(ReDoS) 휴리스틱 정적 점검기"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+redoscheck = "redoscheck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
