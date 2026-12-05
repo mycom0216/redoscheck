@@ -11,6 +11,7 @@ DISCLAIMER = ("이 도구는 휴리스틱 정적 분석이다. 위험 신호를 
 
 def build_result(files_scanned: int, patterns_total: int, dynamic_skipped: int,
                  findings: list, errors: list, probe_enabled: bool) -> dict:
+    # 검사 결과가 같은 입력에서 같은 순서로 나오도록 위치·심각도·규칙을 순차 기준으로 사용한다. 보고서 비교 시 발견 순서만 바뀌어 생기는 차이를 줄인다.
     ordered = sorted(findings, key=lambda f: (f.file, f.line, -SEVERITY_ORDER[f.severity], f.rule))
     by_sev = {s: 0 for s in ("HIGH", "MEDIUM", "LOW", "INFO")}
     for f in ordered:
@@ -39,6 +40,7 @@ def to_json(result: dict) -> str:
     return json.dumps(result, ensure_ascii=False, indent=2)
 
 
+# 파일명과 메시지는 Markdown 문법과 겹칠 수 있다. 표의 열이나 코드 구분이 깨지지 않도록 사람이 읽는 출력에서만 문자를 변환한다.
 def _cell(s: str) -> str:
     return s.replace("|", "\\|").replace("`", "'").replace("\n", "\\n")
 
@@ -82,6 +84,7 @@ def to_markdown(result: dict) -> str:
             if p["timed_out"]:
                 out.append("| (이후) | 타임아웃으로 중단 |")
             out.append("")
+    # 지적이 없는 것과 일부 파일을 점검하지 못한 것은 다르다. 경고 목록을 따로 표시해 발견 건수가 0이라는 이유만으로 성공이라고 보지 않게 한다.
     if result["errors"]:
         out += ["## 경고/오류", ""] + [f"- {_cell(e)}" for e in result["errors"]] + [""]
     return "\n".join(out)

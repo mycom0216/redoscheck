@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 SEVERITY_ORDER = {"INFO": 0, "LOW": 1, "MEDIUM": 2, "HIGH": 3}
 
 
+# 심각도는 알파벳순이 아니라 서비스가 정의한 수치 순서로 비교한다. 출력 임계값을 공통 함수로 유지해 해석이 엇갈리지 않게 한다.
 def sev_at_least(sev: str, floor: str) -> bool:
     return SEVERITY_ORDER[sev] >= SEVERITY_ORDER[floor]
 
@@ -20,6 +21,7 @@ class Hit:
 
 
 @dataclass(frozen=True)
+# 정적 점검 결과에 소스 경로와 줄을 연결하는 값 객체다. 패턴 문자열이 같아도 코드의 다른 위치에 각각 존재할 수 있다.
 class PatternRef:
     file: str
     line: int
