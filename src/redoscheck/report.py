@@ -45,6 +45,8 @@ def _cell(s: str) -> str:
     return s.replace("|", "\\|").replace("`", "'").replace("\n", "\\n")
 
 
+# 검사 결과를 사람이 읽기 쉬운 표로 옮기는 출력 계층입니다. 대상을 직접 실행해서 성능을 확인하지는 않습니다.
+# 패턴 원문에 표 구분자나 줄바꿈이 있을 때도 셀이 깨지지 않는지 리포터 테스트에서 확인할 수 있습니다.
 def to_markdown(result: dict) -> str:
     s = result["summary"]
     sev = s["by_severity"]
